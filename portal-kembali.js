@@ -1,10 +1,10 @@
 /*
  * Tombol "Kembali ke Portal" untuk semua aplikasi sekolah.
  * Pasang SATU baris ini di setiap aplikasi, sebelum </body>:
- *   <script src="https://menarafitrahsit-collab.github.io/portal-kembali.js" defer></script>
+ *   <script src="https://menarafitrahsit-collab.github.io/NAMA-REPO-PORTAL/portal-kembali.js" defer></script>
  *
  * Pengaturan opsional (atribut pada tag script):
- *   data-portal="https://alamat-portal/"   alamat portal (bawaan: akar situs ini)
+ *   data-portal="https://alamat-portal/"   alamat portal (bawaan: folder tempat portal-kembali.js berada)
  *   data-posisi="kiri-bawah"               kiri-bawah | kanan-bawah | kiri-atas | kanan-atas
  *   data-selalu="true"                     tampil juga di tab browser (bawaan: hanya di aplikasi terpasang)
  *   data-konfirmasi="Keluar dari halaman ini?"   tanya dulu sebelum pindah (disarankan untuk CBT)
@@ -13,7 +13,7 @@
   "use strict";
   var sc = document.currentScript || {};
   var ds = sc.dataset || {};
-  var PORTAL = ds.portal || (location.origin + "/");
+  var PORTAL = ds.portal || (sc.src ? sc.src.replace(/[^\/]*$/, "") : location.origin + "/");
   var POSISI = ds.posisi || "kiri-bawah";
   var KONFIRMASI = ds.konfirmasi || "";
 
